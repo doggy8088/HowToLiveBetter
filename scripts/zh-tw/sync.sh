@@ -11,7 +11,13 @@
 #   then the quality gate (check.mjs: script purity, vocabulary,
 #   idempotence, links, and the repository's own consistency tools).
 #   Only a green gate is committed and pushed.
-# - With no upstream change the script prints one line and exits 0.
+# - With no upstream change the script prints one line and exits 0
+#   (after publishing any local zh-tw commits not yet on the fork,
+#   e.g. a pipeline fix committed before the run).
+# - Publishing goes through the GitHub API (push-api.py), not
+#   `git push`: the credential helper's PAT expired in 2026-12 and
+#   SSH is unreachable from the sync environment. Auth is
+#   $GITHUB_TOKEN, or the Muse custom.github credential inside Muse.
 #
 # Tools (override by environment):
 #   OPENCC  opencc-cli binary   (default: the copy in the work dir)
@@ -37,13 +43,15 @@ UP="$(git rev-parse upstream/main)"
 
 # Mirror main := upstream/main on the fork (and the local ref).
 if [ "$(git rev-parse origin/main)" != "$UP" ]; then
-  git push origin "$UP:refs/heads/main" --force-with-lease="main:$(git rev-parse origin/main)"
+  python3 scripts/zh-tw/push-api.py mirror-main "$UP"
+  git update-ref refs/remotes/origin/main "$UP"
   echo "sync: main mirrored to upstream ${UP:0:7}"
 fi
 git update-ref refs/heads/main "$UP"
 
 BASE="$(cat scripts/zh-tw/.base-sha 2>/dev/null || echo none)"
 if [ "$BASE" = "$UP" ]; then
+  python3 scripts/zh-tw/push-api.py publish-zh-tw
   echo "sync: no upstream changes (${UP:0:7})"
   exit 0
 fi
@@ -70,6 +78,7 @@ node scripts/zh-tw/check.mjs
 echo "$UP" > scripts/zh-tw/.base-sha
 git add -A
 if git diff --cached --quiet; then
+  python3 scripts/zh-tw/push-api.py publish-zh-tw
   echo "sync: upstream changed but the zh-tw output is identical; nothing to push"
   exit 0
 fi
@@ -79,5 +88,5 @@ git commit -q -m "zh-tw: 同步上游 ${UP:0:7} 並重產繁體中文版
 圖片重出，通過 check.mjs 品質閘門與 repo 既有檢查工具。
 
 Assisted-by: Muse"
-git push origin zh-tw
+python3 scripts/zh-tw/push-api.py publish-zh-tw
 echo "sync: zh-tw updated to upstream ${UP:0:7} and pushed"
