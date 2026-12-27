@@ -328,6 +328,19 @@ sub('book/01-不要早死.md', [
 sub('book/06-反面清單.md', [
   ['別先問 AI，直接打 120', '別先問 AI，直接打 119'],
 ]);
+// check-refs anchor fix (Will, 2026-12-28): upstream cross-references to
+// 13#24 carry the upstream anchor （火災時貼地爬）, but the Taiwan edition
+// renamed that entry to 小火快逃，濃煙關門 per National Fire Agency guidance
+// (the agency does not teach crawling low as the default), so the anchor no
+// longer overlaps the title and check-refs rejects it as a bare reference.
+// Rewrite the anchor to the Taiwan title; this also keeps 貼地爬 out of the
+// Taiwan edition's fire-escape guidance.
+sub('book/06-反面清單.md', [
+  ['第 13 節第 24 條（火災時貼地爬）', '第 13 節第 24 條（小火快逃，濃煙關門）'],
+]);
+sub('book/35-大災難.md', [
+  ['第 13 節第 24 條（火災時貼地爬）', '第 13 節第 24 條（小火快逃，濃煙關門）'],
+]);
 // 同屬 A 區：docs/孩子出生前後要辦的事 的破水急救號碼。此文件整份
 // 在地化列在 Issue #3 待辦 1，但急救號碼先隨本批改掉。
 sub('docs/孩子出生前後要辦的事.md', [
