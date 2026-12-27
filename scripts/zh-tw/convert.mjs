@@ -341,6 +341,14 @@ sub('book/06-反面清單.md', [
 sub('book/35-大災難.md', [
   ['第 13 節第 24 條（火災時貼地爬）', '第 13 節第 24 條（小火快逃，濃煙關門）'],
 ]);
+// Upstream 13#10 title gained a trailing 先打 120 (2026-12 sync); the generic
+// 120 rules need a following punctuation/space, so the title kept 120.
+sub('book/13-緊急情況.md', [
+  ['先打 120', '先打 119'],
+]);
+sub('docs/引用對照.md', [
+  ['先打 120', '先打 119'],
+]);
 // 同屬 A 區：docs/孩子出生前後要辦的事 的破水急救號碼。此文件整份
 // 在地化列在 Issue #3 待辦 1，但急救號碼先隨本批改掉。
 sub('docs/孩子出生前後要辦的事.md', [
