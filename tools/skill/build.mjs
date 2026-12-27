@@ -93,6 +93,7 @@ const readme = `# 人生決策 skill（${NAME}）
 
 - Claude Code：\`~/.claude/skills/\`
 - Codex：\`~/.agents/skills/\`
+- DeepSeek Harness：\`~/.agents/skills/\` 或 \`~/.dsh/skills/\`
 - 其他支援 SKILL.md 的助手：放進它的 skill 目錄，或者直接讓它讀這份 SKILL.md。
 
 裝好以後直接問「朋友讓我替他擔保，籤不籤」「每天通勤兩小時值不值」就會觸發。
@@ -110,7 +111,7 @@ const readme = `# 人生決策 skill（${NAME}）
 - 倉庫：${REPO}
 - 線上檢索頁：${SITE}
 
-正文（\`references/\` 下的文字）用 CC BY 4.0 發布，轉載、改編要署名並附許可證連結 https://creativecommons.org/licenses/by/4.0/ 。SKILL.md 用 MIT 許可。
+正文（\`references/\` 下的文字）用 CC BY 4.0 發布，轉載、改編要署名（「高性價比人生指南」，作者劉宇航）並附許可證連結 https://creativecommons.org/licenses/by/4.0/ 。SKILL.md 用 MIT 許可。
 `;
 
 // ---------- 封裝 ----------

@@ -6,7 +6,7 @@
 
 急症和自殺念頭的電話，以 [SKILL.md](SKILL.md) 第 0 步為準。台灣用 119（消防與緊急救護）、110（報案）、1925（心理諮詢）。人已經有立即危險時打 119 或 110，不要只打 1925。不要把 120 或 12356 當成台灣的電話。
 
-規則全在 [SKILL.md](SKILL.md) 裡，兩個工具共用同一個文件，不維護兩份。
+規則全在 [SKILL.md](SKILL.md) 裡，幾個工具共用同一個文件，不維護多份。
 
 ## 裝到 Claude Code
 
@@ -33,6 +33,18 @@ mkdir -p ~/.agents/skills/life-decision-guide && curl -fsSL -o ~/.agents/skills/
 之後直接問問題就會按描述自動觸發，也可以輸入 `$life-decision-guide` 明確呼叫。注意是 `$` 不是 `/`，新版 Codex 輸入 `/life-decision-guide` 會報 `Unrecognized command`。沒出現就重啟一次 Codex。
 
 舊版 Codex 還沒有 skill，只能用自訂提示詞：把文件放到 `~/.codex/prompts/life-decision-guide.md`，再用 `/life-decision-guide` 呼叫。Codex 已宣佈棄用這套寫法（[openai/codex#10848](https://github.com/openai/codex/issues/10848)），新版用上面的 skill 裝法。
+
+## 裝到 DeepSeek Harness
+
+在本倉庫裡開 DeepSeek Harness（`dsh`），不用裝——它會讀倉庫根下的 `.agents/skills/`，那裡已經指向這份規則。
+
+想在任何目錄下都能用，裝法和上面的 Codex 一樣，放進 `~/.agents/skills`。已經給 Codex 裝過的，DeepSeek Harness 直接就能用，不用再裝一份。只想給 DeepSeek Harness 用的，也可以放 `~/.dsh/skills`：
+
+```bash
+mkdir -p ~/.dsh/skills/life-decision-guide && curl -fsSL -o ~/.dsh/skills/life-decision-guide/SKILL.md "https://raw.githubusercontent.com/doggy8088/HowToLiveBetter/zh-tw/skills/life-decision-guide/SKILL.md"
+```
+
+之後直接問問題就會按描述自動觸發。兩個目錄裡都有時，`~/.dsh/skills` 那份優先。
 
 ## 正文從哪來
 

@@ -48,7 +48,7 @@ ${commitLine}
 
 正文裡指向倉庫內其他文件的連結已改成書內跳轉；指向核實記錄、許可證這類沒收進書的文件的連結改成了 GitHub 網址。
 
-正文以 CC BY 4.0 發布（https://creativecommons.org/licenses/by/4.0/）。可以轉載、改編、商用，要寫明出處「高性價比人生指南」並附倉庫連結，改過內容的要註明改過。`;
+正文以 CC BY 4.0 發布（https://creativecommons.org/licenses/by/4.0/）。可以轉載、改編、商用，要寫明出處「高性價比人生指南」、作者劉宇航，並附倉庫連結，改過內容的要註明改過。`;
 }
 
 // ---------- Markdown → XHTML ----------
