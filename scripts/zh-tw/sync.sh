@@ -17,7 +17,8 @@
 # - Publishing goes through the GitHub API (push-api.py), not
 #   `git push`: the credential helper's PAT expired in 2026-12 and
 #   SSH is unreachable from the sync environment. Auth is
-#   $GITHUB_TOKEN, or the Muse custom.github credential inside Muse.
+#   $GITHUB_TOKEN, or the Muse custom.github-pat credential inside
+#   Muse.
 #
 # Tools (override by environment):
 #   OPENCC  opencc-cli binary   (default: the copy in the work dir)
@@ -28,8 +29,8 @@ cd "$(dirname "$0")/../.."
 WORK_TOOLS="$HOME/workspace/howtolivebetter-work/tools"
 export OPENCC="${OPENCC:-$WORK_TOOLS/opencc-cli/opencc-cli}"
 export CHROME="${CHROME:-$WORK_TOOLS/chromium/chromium}"
-[ -x "$OPENCC" ] || { echo "sync: opencc-cli not found at $OPENCC" >&2; exit 1; }
-[ -x "$CHROME" ] || { echo "sync: chromium not found at $CHROME" >&2; exit 1; }
+# Tool presence is checked only on the regeneration path below: a
+# no-change run (mirror check + publish) needs neither binary.
 
 if [ -n "$(git status --porcelain)" ]; then
   echo "sync: working tree is not clean; refusing to run" >&2
@@ -55,6 +56,9 @@ if [ "$BASE" = "$UP" ]; then
   echo "sync: no upstream changes (${UP:0:7})"
   exit 0
 fi
+
+[ -x "$OPENCC" ] || { echo "sync: opencc-cli not found at $OPENCC" >&2; exit 1; }
+[ -x "$CHROME" ] || { echo "sync: chromium not found at $CHROME" >&2; exit 1; }
 
 # Regenerate zh-tw from the upstream tree. scripts/zh-tw is the only
 # content that exists solely on this branch; set it aside while the

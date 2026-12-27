@@ -11,8 +11,8 @@ main is mirrored with the fork merge-upstream API (fast-forward),
 falling back to a forced ref update if upstream rewrote history.
 
 Auth: $GITHUB_TOKEN if set (needs contents write on the fork);
-otherwise the Muse custom.github credential surrogate, when running
-inside Muse. Any HTTP 403 or 5xx stops immediately, no retry;
+otherwise the Muse custom.github-pat credential surrogate, when
+running inside Muse. Any HTTP 403 or 5xx stops immediately, no retry;
 blob/tree/commit creation is idempotent and may retry on network
 errors.
 
@@ -51,7 +51,7 @@ def authorize(req):
         from dynamic_credentials import add_surrogate_to_request
     except ImportError:
         raise SystemExit("push-api: no GITHUB_TOKEN and no Muse credential surrogate available")
-    add_surrogate_to_request(req, "custom.github", allowed_hosts=["api.github.com"])
+    add_surrogate_to_request(req, "custom.github-pat", allowed_hosts=["api.github.com"])
 
 def read_json(resp):
     return json.loads(resp.read().decode("utf-8"))
